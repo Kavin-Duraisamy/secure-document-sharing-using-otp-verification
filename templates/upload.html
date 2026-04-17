@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+
+        <h4 class="card-title mb-3">Upload & Encrypt Document</h4>
+        <p class="text-muted">Upload any PDF, Word, or file. An OTP will be required to open it.</p>
+
+        {% if error %}
+        <div class="alert alert-danger">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="{{ url_for('upload_file') }}" 
+              method="POST" 
+              enctype="multipart/form-data">
+
+          <!-- Sender Email -->
+          <div class="mb-3">
+            <label class="form-label">Sender Email</label>
+            <input type="email" class="form-control" 
+                   name="sender_email"
+                   placeholder="example@gmail.com"
+                   required>
+            <small class="text-muted">OTP will be sent to this email for verification.</small>
+          </div>
+
+          <!-- File Upload -->
+          <div class="mb-3">
+            <label class="form-label">Choose File</label>
+            <input type="file" class="form-control" 
+                   name="file"
+                   required>
+            <small class="text-muted">Supports any type: PDF, DOCX, JPG, ZIP, etc.</small>
+          </div>
+
+          <!-- Submit -->
+          <button class="btn btn-primary w-100">
+            Upload & Encrypt
+          </button>
+
+        </form>
+
+        <hr>
+        <p class="text-muted small">
+          After uploading, you will get a FILE ID.  
+          Share that ID with the receiver to request OTP.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

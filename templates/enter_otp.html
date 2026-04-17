@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Enter OTP</h5>
+
+        {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+        {% else %}
+          <div class="alert alert-info">An OTP was sent to the sender's email. Enter it below.</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('verify_otp') }}">
+          <input type="hidden" name="file_id" value="{{ file_id }}">
+          <div class="mb-3">
+            <label class="form-label">OTP</label>
+            <input class="form-control" type="text" name="otp" required>
+          </div>
+          <button class="btn btn-success">Verify & Get File</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

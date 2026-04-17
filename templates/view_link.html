@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        {% if error %}
+          <h5 class="card-title text-danger">Error</h5>
+          <p class="text-danger">{{ error }}</p>
+          <a href="{{ url_for('index') }}" class="btn btn-primary">Back to upload</a>
+        {% else %}
+          {% if file_id %}
+            <h5 class="card-title">File Uploaded Successfully</h5>
+            <p><strong>File ID:</strong> <code>{{ file_id }}</code></p>
+            <p>Share this ID with the receiver. Receiver should open <a href="{{ base_url }}/request_access">{{ base_url }}/request_access</a> and paste the File ID to request OTP.</p>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Upload another file</a>
+          {% elif download_url %}
+            <h5 class="card-title">OTP Verified</h5>
+            <p>You can download the file using the link below (short-lived):</p>
+            <a class="btn btn-success" href="{{ download_url }}">Download File</a>
+            <a href="{{ url_for('index') }}" class="btn btn-link">Back to upload</a>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
